@@ -47,7 +47,7 @@ h1{font-size:clamp(40px,6vw,60px)}
   <div>
    <h1>Théo Millo</h1>
    <p class="sub">Finance graduate, music royalties</p>
-   <p class="lede">EDHEC graduate in Corporate Finance &amp; Financial Markets (Excellence List), with audit and accounting, AI tooling and music industry experience. My thesis studied Spotify music sentiment against market returns. Available from January 2027, open to relocating to Stockholm.</p>
+   <p class="lede">EDHEC graduate in Corporate Finance &amp; Financial Markets (Excellence List), with audit and accounting, AI tooling and music industry experience. My thesis tested Spotify music sentiment against US sector returns in Python. Available from January 2027, open to relocating to Stockholm.</p>
    <div class="contact"><span>theo.millo@edhec.com</span><a href="https://www.linkedin.com/in/theomillo/">LinkedIn</a><span>French, English (TOEIC 975/990), Italian</span></div>
   </div>
   <div class="figs" aria-label="Key figures of the November 2026 close, synthetic data">
@@ -143,6 +143,55 @@ td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:top}
 </section>
 
 <style>
+.th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+.th dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;font-size:15px}
+.th dt{font-weight:600}.th dd{margin:0;color:var(--ink)}
+.res{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
+.res li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.zr{display:grid;grid-template-columns:52px minmax(0,1fr) 128px;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.zt{position:relative;height:22px}
+.zt .z{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);opacity:.5}
+.zt .ln{position:absolute;top:10px;height:3px;background:var(--old)}
+.zt .d{position:absolute;top:5px;width:13px;height:13px;border-radius:50%;margin-left:-6.5px}
+.zr .v{text-align:right;font-size:14px;color:var(--mute)}
+.zax{display:grid;grid-template-columns:52px minmax(0,1fr) 128px;gap:12px;font-size:13px;color:var(--mute);padding-top:6px}
+#zax{position:relative;height:16px}#zax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.btn{display:inline-block;margin-top:18px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:11px 18px}
+@media(max-width:860px){.th{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.zr,.zax{grid-template-columns:40px minmax(0,1fr) 112px;gap:8px}.zr .v{font-size:13px}}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Thesis: does the mood of Spotify’s top songs move US sector stocks?</h2>
+  <p style="margin-top:12px">EDHEC Business School, supervised by Prof. Philippe du Jardin, defended July 2026. I tested whether music sentiment, measured from Spotify’s most-streamed songs, predicts the weekly returns of the 11 US sector ETFs, and whether the effect is stronger in sectors exposed to retail investors and faster to correct in liquid ones.</p>
+  <div class="th">
+   <div>
+    <dl>
+     <dt>Signal</dt><dd>Stream-weighted average valence (positivity) of the top 200 songs on Spotify US, weekly</dd>
+     <dt>Assets</dt><dd>11 SPDR Select Sector ETFs, 416 weeks from Jan 2017 to Dec 2024</dd>
+     <dt>Controls</dt><dd>S&amp;P 500, VIX, 10-year and 3-month Treasury yields, term spread, economic policy uncertainty, ADS activity index</dd>
+     <dt>Methods</dt><dd>OLS with Newey-West errors, panel with sector and time fixed effects, VAR and Granger causality, impulse responses, Chow and Quandt-Andrews break tests, Bonferroni and Benjamini-Hochberg corrections, winsorisation</dd>
+     <dt>Tools</dt><dd>Python: pandas, numpy, statsmodels, linearmodels, scipy</dd>
+    </dl>
+    <ul class="res">
+     <li><b>Before 2020</b>, music sentiment moved with returns in all 11 sectors (mean coefficient 0.121, t = 6.6).</li>
+     <li><b>After 2020</b>, the effect disappeared (mean −0.024, positive in 4 sectors out of 11), in line with the break documented by Weiberg and Heldmann (2026).</li>
+     <li><b>It is a market-wide effect</b>: it vanishes once the S&amp;P 500 is controlled for, and is no stronger in retail-heavy or less liquid sectors. Neither hypothesis is supported.</li>
+    </ul>
+    <a class="btn" href="Theo_Millo_Thesis_Music_Sentiment.pdf">Read the full thesis (PDF, in French)</a>
+   </div>
+   <div>
+    <h3>Effect of music sentiment on weekly returns, by sector</h3>
+    <div class="key" style="margin:10px 0 8px"><span><i style="background:var(--slate)"></i>2017–2020</span><span><i style="background:var(--old)"></i>2021–2024</span></div>
+    <div id="zrows"></div>
+    <div class="zax"><span></span><div id="zax"></div><span></span></div>
+    <p class="note">Contemporaneous coefficient β1 from the reversal model estimated without the market control, winsorised variables (thesis, table 2).</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-top:20px}
 .work article{padding:18px 20px 8px 0}
 .work article:not(:nth-child(3n+1)){padding-left:20px;border-left:1px solid var(--rule)}
@@ -155,9 +204,9 @@ td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:top}
   <h2>Experience</h2>
   <div class="work">
    <article>
-    <h3>Thesis: musical sentiment and US sector ETF returns</h3>
-    <div class="when">EDHEC, 2017–2024 data, defended July 2026</div>
-    <p>Empirical study of Spotify music sentiment against US sector ETF returns: behavioural heterogeneity, liquidity and stability of the relationship. Supervised by Prof. Philippe du Jardin.</p>
+    <h3>EDHEC Business School</h3>
+    <div class="when">Nice, 2022–2026</div>
+    <p>Corporate Finance &amp; Financial Markets, graduated on the Excellence List. Exchange semester in finance at Hogeschool van Amsterdam.</p>
    </article>
    <article>
     <h3>AI agent for Investor Relations</h3>
@@ -182,7 +231,7 @@ td{border-bottom:1px solid var(--rule);padding:8px 6px;vertical-align:top}
    <article>
     <h3>Tools</h3>
     <div class="when">Coursework and practice</div>
-    <p>Python (EDHEC coursework and this project), SQL (this project), Excel with VBA, AI agents and AI coding assistants. Bloomberg Market Concepts.</p>
+    <p>Python (thesis econometrics and this project), SQL (this project), Excel with VBA, AI agents and AI coding assistants. Bloomberg Market Concepts.</p>
    </article>
   </div>
  </div>
@@ -213,6 +262,12 @@ rows.innerHTML=data.map(([n,t,o,c])=>{const ch=(c/o-1)*100,lo=Math.min(o,c),hi=M
 return `<div class="row"><div class="nm">${n}<small>${t}</small></div><div class="trk"><div class="ln" style="left:${pct(lo)}%;width:${pct(hi)-pct(lo)}%"></div><div class="d" style="left:${pct(o)}%;background:var(--old)"></div><div class="d nov" data-x="${pct(c)}" style="left:${pct(o)}%;background:${ch<0?"var(--red)":"var(--slate)"}"></div></div><div class="v num">${k(c)}<small class="${ch<0?"down":"up"}">${ch>=0?"+":""}${ch.toFixed(1)}%</small></div></div>`}).join("");
 requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const d of rows.querySelectorAll(".nov"))d.style.left=d.dataset.x+"%"}));
 document.getElementById("checks").innerHTML=checks.map(([c,ok,d])=>`<tr><td>${c}${d?`<br><span style="color:var(--mute);font-size:13px">${d}</span>`:""}</td><td><span class="st ${ok?"pass":"flag"}">${ok?"Pass":"Flag"}</span></td></tr>`).join("");
+const zd=[["XLK",0.151,0.039],["XLY",0.099,-0.007],["XLC",0.134,0.058],["XLI",0.203,-0.053],["XLB",0.117,-0.072],["XLV",0.073,-0.062],["XLF",0.234,-0.064],["XLP",0.071,-0.026],["XLE",0.017,-0.178],["XLU",0.125,0.075],["XLRE",0.102,0.024]];
+const ZMIN=-0.2,ZMAX=0.25,zp=v=>(v-ZMIN)/(ZMAX-ZMIN)*100,f3=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(3);
+zd.sort((a,b)=>b[1]-a[1]);
+document.getElementById("zrows").innerHTML=zd.map(([s,a,b])=>{const lo=Math.min(a,b),hi=Math.max(a,b);
+return `<div class="zr"><span>${s}</span><div class="zt"><div class="z" style="left:${zp(0)}%"></div><div class="ln" style="left:${zp(lo)}%;width:${zp(hi)-zp(lo)}%"></div><div class="d" style="left:${zp(b)}%;background:var(--old)"></div><div class="d" style="left:${zp(a)}%;background:var(--slate)"></div></div><span class="v num">${f3(a)} → ${f3(b)}</span></div>`}).join("");
+document.getElementById("zax").innerHTML=[-0.2,-0.1,0,0.1,0.2].map(v=>`<span style="left:${zp(v)}%">${v===0?"0":(v<0?"−":"")+Math.abs(v).toFixed(1)}</span>`).join("");
 }
 </script>
 </body>
